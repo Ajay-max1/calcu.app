@@ -1,5 +1,4 @@
 
-
 import 'package:flutter/material.dart';
 
 void main() {
@@ -24,31 +23,38 @@ class _MainAppState extends State<MainApp> {
 
     setState(() {
 
-
-      if (value == "clear" || value == "Clear") {
+      if (value == "Clear" || value == "clear") {
         display = "0";
         firstNumber = "";
         operator = "";
         newNumber = false;
       }
 
-
       else if ("0123456789.".contains(value) &&
           value.length == 1) {
 
         if (newNumber) {
-          display = value == "." ? "0." : value;
+          if (value == ".") {
+            display = "0.";
+          } else {
+            display = value;
+          }
+
           newNumber = false;
-        } else if (value == "." &&
-            display.contains(".")) {
+        }
+
+        else if (value == "." && display.contains(".")) {
           return;
-        } else {
-          display = display == "0" && value != "."
-              ? value
-              : display + value;
+        }
+
+        else if (display == "0" && value != ".") {
+          display = value;
+        }
+
+        else {
+          display = display + value;
         }
       }
-
 
       else if (value == "+" ||
           value == "-" ||
@@ -60,6 +66,7 @@ class _MainAppState extends State<MainApp> {
         newNumber = true;
       }
 
+
       else if (value == "=") {
 
         if (firstNumber.isEmpty || operator.isEmpty) {
@@ -70,30 +77,29 @@ class _MainAppState extends State<MainApp> {
         double b = double.parse(display);
         double result = 0;
 
-        switch (operator) {
+        if (operator == "+") {
+          result = a + b;
+        }
 
-          case "+":
-            result = a + b;
-            break;
+        else if (operator == "-") {
+          result = a - b;
+        }
 
-          case "-":
-            result = a - b;
-            break;
+        else if (operator == "*") {
+          result = a * b;
+        }
 
-          case "*":
-            result = a * b;
-            break;
+        else if (operator == "/") {
 
-          case "/":
-            if (b == 0) {
-              display = "Cannot divide by zero";
-              firstNumber = "";
-              operator = "";
-              newNumber = true;
-              return;
-            }
-            result = a / b;
-            break;
+          if (b == 0) {
+            display = "Cannot divide by zero";
+            firstNumber = "";
+            operator = "";
+            newNumber = true;
+            return;
+          }
+
+          result = a / b;
         }
 
         display = result.toString();
@@ -143,7 +149,6 @@ class _MainAppState extends State<MainApp> {
                   ),
                 ),
 
-
                 Row(
                   children: [
                     calcButton("7", const Color.fromARGB(255, 138, 103, 89)),
@@ -153,7 +158,7 @@ class _MainAppState extends State<MainApp> {
                   ],
                 ),
 
-
+  
                 Row(
                   children: [
                     calcButton("6", const Color.fromARGB(255, 138, 103, 89)),
@@ -163,6 +168,7 @@ class _MainAppState extends State<MainApp> {
                   ],
                 ),
 
+   
                 Row(
                   children: [
                     calcButton("3", const Color.fromARGB(255, 138, 103, 89)),
@@ -181,7 +187,6 @@ class _MainAppState extends State<MainApp> {
                     calcButton("+", const Color.fromARGB(255, 220, 199, 191)),
                   ],
                 ),
-
 
                 calcButton("Clear", Colors.black),
 
@@ -223,4 +228,3 @@ class _MainAppState extends State<MainApp> {
     );
   }
 }
-
